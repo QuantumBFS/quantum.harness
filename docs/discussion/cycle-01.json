@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "cycle": 1,
+  "date_utc": "2026-12-05T21:00:00Z",
+  "project": "gap-hunters challenge #126 (knabe-design-space)",
+  "attempts_range": [1, 1],
+  "attempts_remaining": 0,
+  "primary_metric": {"name": "separating_candidates", "direction": "max"},
+  "guard_metrics": [{"name": "wall_clock_s", "direction": "min", "limit": 1800}],
+  "bar": {"value": 1, "source": "research/topics.md acceptance gate"},
+  "best_this_cycle": 0,
+  "best_prior": null,
+  "holdout": {"spent": false, "result": null},
+  "attempts": [
+    {
+      "id": 1,
+      "kind": "draft",
+      "parent": null,
+      "hypothesis": "A separating Knabe-type gate exists in gamma(N)=g_inf(1-c/N^alpha) at laptop sizes once design axes are searched",
+      "primary": null,
+      "guards": {"wall_clock_s": 3180},
+      "status": "failed",
+      "causal_note": "Provably empty family: gamma(8)>0.5227 (kill Heisenberg binding) and gamma(10)<0.3901 (pass square binding) contradict gamma increasing in N; 672-point dense sweep confirms",
+      "log_path": ".worktrees/attempt-001/LOG.md"
+    }
+  ],
+  "reflection": {
+    "review": "Attempt 001 scored 0 of 96 separating candidates under the strict gate; residuals all < 1e-10. Budget: 1/1 authorized attempts used, 0 remaining. The scored run hit the 1800 s wall-clock on the two N=12 decompositions (recorded timeout); the quick-mode subset covers all binding constraints.",
+    "evidence": "run-knabe-design-search.json (regenerable); binding constraints Heisenberg N=8 gap 0.522674 vs square N=10 gap 0.390096; dense sweep 672 family points, 0 separating. Blacklist: raw-gap threshold family as a separating gate at laptop sizes.",
+    "literature": "Knabe 1988 + Lemm-Sandvik-Wang 2020 remain skeleton and calibration target; no 2026 raw-threshold settlement of the square case found; separation must come from criterion structure.",
+    "next": "Kill criterion fired — search stops, excluded region boundary is the honest negative result. Follow-up (if authorized) attacks criterion structure: Knabe sum-of-squared-bond inequality with certified constants, or boundary-deformed certified bounds."
+  },
+  "lessons": [
+    {
+      "observation": "Engine flagged 12 separating candidates; strict validator gate scores 0",
+      "root_cause": "Gate-definition divergence: script tested 'at least one Heisenberg run fails', confirmed gate requires 'every Heisenberg run fails' — a threshold one run clears is not a separating gate",
+      "evidence": "Per-run margins: gamma(8) must exceed 0.522674 while gamma(10) must stay below 0.390096; gamma increasing in N makes both impossible; 672-point sweep confirms",
+      "implication": "Blacklist raw-gap threshold family as separating gate at laptop sizes; validator must enforce the confirmed gate, not the script's reading",
+      "confidence": "confirmed"
+    },
+    {
+      "observation": "Boundary weighting w moves finite-size gaps monotonically (w=1.2: 0.390->0.468 at N=10)",
+      "root_cause": "Boundary-bond scaling changes the cluster Hamiltonian's low-energy spectrum; O(10%) effect at these sizes",
+      "evidence": "w-probe runs with certified enclosures",
+      "implication": "off-goal: certified gap bounds for boundary-deformed AKLT clusters are a publishable side result",
+      "confidence": "confirmed"
+    },
+    {
+      "observation": "Scored run exceeded 1800 s budget on N=12 sparse decompositions",
+      "root_cause": "Shift-invert factorization cost grows superlinearly with dim (~90k); batch carried 19 smaller runs serially under one per-run budget",
+      "evidence": "Wall clock 3180 s vs 1800 s limit; process stopped per protocol rule 5",
+      "implication": "Follow-up batches must time-box N=12 out or budget it as its own scored run",
+      "confidence": "confirmed"
+    }
+  ],
+  "blacklist_new": [
+    "Raw-gap threshold family gamma(N)=g_inf(1-c/N^alpha) as a separating gate at laptop sizes — provably empty (monotone family vs crossed binding gaps)"
+  ],
+  "insight_promotions": []
+}
