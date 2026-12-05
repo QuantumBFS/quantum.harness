@@ -1,0 +1,39 @@
+{
+  "validator": "ed-knabe-design",
+  "date": "2026-12-06",
+  "env": "fallback (no docker; CPU certified enclosures)",
+  "self_tests": [
+    {
+      "name": "bond-operator spectrum",
+      "command": "python knabe_design_search.py (selfcheck)",
+      "result": "pass",
+      "detail": "h eigenvalues {-2/3 x4, +4/3 x5} exact"
+    },
+    {
+      "name": "single-bond Sz=0 block",
+      "result": "pass",
+      "detail": "{-2/3, -2/3, +4/3} = S_tot 0,1,2 exact"
+    },
+    {
+      "name": "kron-embedded independent construction",
+      "command": "python verify_engine.py",
+      "result": "pass",
+      "detail": "square N=4 gap 0.6666666667, N=6 gap 0.4324537557 agree with search engine"
+    },
+    {
+      "name": "negative-control behavior",
+      "result": "pass",
+      "detail": "Heisenberg N=8 gap 0.5227 (two independent builders), Delta*N ~ const -> gapless signature"
+    },
+    {
+      "name": "symmetry assertion",
+      "result": "pass",
+      "detail": "(H - H.T) max < 1e-9 on every built matrix"
+    }
+  ],
+  "gates": {
+    "survey_gate": "passed 2026-12-06",
+    "validator_gate": "passed 2026-12-06"
+  },
+  "notes": "Pilot engine (aklt_gap_ed.py) found buggy via cross-validation; its run.json numbers voided. Search engine is the corrected builder."
+}
