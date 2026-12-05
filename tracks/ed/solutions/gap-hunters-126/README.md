@@ -49,8 +49,31 @@ of the criterion is the stretch goal.
     Hamiltonians in the Sz=0 sector, residual-certified eigenvalue enclosures,
     Knabe-type gate, selfcheck (bond-operator eigenvalues {-2/3×4, +4/3×5},
     Hamiltonian symmetry assert).
-  - `plot_gap.py` — finite-size gap figure.
-- Data and plots: `tracks/ed/results/aklt-gap-pilot/` (out of git, regenerable)
+  - `knabe_design_search.py` — Track 5 design-space search (geometry ×
+    boundary weight × threshold family), the corrected triple-verified builder.
+  - `score_attempt.py` — strict acceptance-gate scorer (topics.md).
+  - `impossibility_check.py` — family-wide impossibility sweep (672 points).
+  - `verify_engine.py` — independent kron-embedded cross-validation.
+  - `plot_gap.py`, `plot_from_json.py` — figures.
+- Data and plots: `tracks/ed/results/aklt-gap-beyond/` (out of git, regenerable)
+- Full write-up: `SOLVE-REPORT.md`; rendered report:
+  `tracks/ed/results/aklt-gap-beyond/report.html`
+
+## Track 5 outcome (2026-12-06) — honest negative result
+
+The strict acceptance gate (every square-AKLT run passes γ(N), every
+Heisenberg run violates it) yields **0 separating candidates in the whole
+monotone threshold family** γ(N) = γ_inf(1 − c/N^α) at laptop sizes — a
+provable impossibility, not a search failure:
+
+- Killing the control needs γ(8) > 0.522674 (Heisenberg N=8 binding gap).
+- Passing the square runs needs γ(10) < 0.390096 (square N=10 binding gap).
+- γ increasing in N ⇒ both cannot hold; 672-point dense sweep confirms 0.
+
+Kill criterion fired as designed; the excluded-region boundary is the result.
+Follow-up direction (if authorized): attack criterion *structure* (Knabe
+sum-of-squared-bond inequality with certified constants; boundary-deformed
+certified bounds — the off-goal side result, w=1.2 lifts N=10 gap 0.390→0.468).
 
 ## Pilot results (2026-12-06)
 

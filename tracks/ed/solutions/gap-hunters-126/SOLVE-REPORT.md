@@ -82,3 +82,34 @@ Lesson recorded in research/INSIGHTS.md Section C: self-checks must include
 a full-matrix cross-check against an independent builder, not only
 bond-operator spectra.
 
+---
+
+## TRACK 5 OUTCOME (2026-12-06) — the design-space search result
+
+Attempt 001 (see `.worktrees/attempt-001/LOG.md`, scored under the strict
+acceptance gate from `research/topics.md`):
+
+- 20 certified gap enclosures: square AKLT N ∈ {4,6,8,9,10}; boundary-weight
+  probes w ∈ {0.8,0.9,1.1,1.2} × N ∈ {6,8,9,10}; honeycomb N=6; Heisenberg
+  N ∈ {8,10,12,14}. Residuals ≤ 4.4e-10 (limit 1e-8) — certification held.
+- 96-point gate grid + 672-point dense impossibility sweep:
+  **0 separating candidates** — provable, not a search miss:
+  γ(8) > 0.522674 (kill the control) and γ(10) < 0.390096 (pass the square
+  runs) cannot both hold because γ is increasing in N.
+- Kill criterion fired as designed. The excluded-region boundary is the
+  result: raw-gap threshold families cannot separate gapped square AKLT from
+  gapless Heisenberg at laptop sizes; separation must come from criterion
+  structure (Knabe's sum-of-squared-bond inequality with certified constants,
+  boundary-deformed certified bounds).
+- Off-goal side result: boundary weighting w=1.2 lifts the square N=10 gap
+  0.390 → 0.468 (certified) — deformed-model bounds are publishable per the
+  challenge's "why this may lead to research output".
+- Wall-clock note: the scored run hit the 1800 s limit on the two N=12
+  decompositions; the recorded quick-mode subset covers all binding
+  constraints. Follow-up batches must time-box N=12 or budget it separately.
+
+Full write-up: `tracks/ed/results/aklt-gap-beyond/report.html` (rendered from
+`report.json`; regenerable via `knabe_design_search.py` +
+`score_attempt.py` + `impossibility_check.py`). Cycle reflection:
+`docs/discussion/2026-12-06-0500-cycle-01.md`.
+

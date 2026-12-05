@@ -1,6 +1,6 @@
 # Autoresearch State
 
-- stage: run              # topics | db | validator | run | done (done after report ships)
+- stage: done             # topics | db | validator | run | done
 - topic: knabe-design-space   # slug of the chosen topic once stage >= db
 - batch_size: 10           # attempts per cycle
 - time_limit_seconds: 1800  # hard wall-clock limit per scored run (N=12 sparse path)
