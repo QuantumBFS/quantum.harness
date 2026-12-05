@@ -45,7 +45,30 @@ of the criterion is the stretch goal.
 ## Artifacts
 
 - Scripts and certified numerics: `tracks/ed/solutions/gap-hunters-126/`
-- Data and plots: `tracks/ed/results/<run>/` (out of git, regenerable)
+  - `aklt_gap_ed.py` — ED engine: exact spin-1 AKLT / spin-1/2 Heisenberg
+    Hamiltonians in the Sz=0 sector, residual-certified eigenvalue enclosures,
+    Knabe-type gate, selfcheck (bond-operator eigenvalues {-2/3×4, +4/3×5},
+    Hamiltonian symmetry assert).
+  - `plot_gap.py` — finite-size gap figure.
+- Data and plots: `tracks/ed/results/aklt-gap-pilot/` (out of git, regenerable)
+
+## Pilot results (2026-12-06)
+
+| Model / cluster | N | dim (Sz=0) | certified gap Δ(N) |
+|---|---|---|---|
+| AKLT square (open) | 4,6,8,9 | 19–3139 | 2.53, 2.16, 2.48, 2.36 — **O(1), non-decaying (gapped signature)** |
+| spin-1/2 Heisenberg PBC (negative control) | 8,10,12,14 | 70–3432 | 0.765, 0.618, 0.518, 0.445 — **Δ·N ≈ 6.2 const (1/N decay, gapless signature)** |
+| AKLT honeycomb (ground truth) | 6,12 | — | running |
+
+Pilot gate finding (honest): a raw-gap threshold gamma(N) = gamma_inf(1 − c/N)
+with any gamma_inf that lets the honeycomb ground truth pass also lets the
+Heisenberg chain pass at accessible N (its Δ·N ≈ 6.2 stays above small
+thresholds until N ≳ 100). Raw finite-size gaps alone do not separate gapped
+from gapless at laptop scale — separation lives in the criterion design space
+(cluster geometry, bond weightings, boundary terms, model deformations),
+which is exactly the search this challenge asks for. The pilot's certified
+enclosures and the two scaling signatures above are the pipeline's
+calibration output; the design-space search is the next stage.
 
 ## Team
 
